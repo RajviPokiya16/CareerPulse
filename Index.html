@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPulse — Government Exam Prep</title>
+  <!-- Prototype topbar nav override -->
+  <style>
+    .topbar-nav-links { display: flex; gap: 28px; align-items: center; }
+    .topbar-nav-links a {
+      font-size: 0.9rem; font-weight: 500;
+      color: #6b7280; text-decoration: none;
+      padding: 4px 0; transition: color 0.15s;
+      position: relative;
+    }
+    .topbar-nav-links a:hover { color: #1e1f3b; }
+    .topbar-nav-links a.active { color: #5558d9; font-weight: 600; }
+    .topbar-nav-links a.active::after {
+      content: ""; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: #5558d9; border-radius: 2px;
+    }
+    @media (max-width: 900px) { .topbar-nav-links { display: none; } }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="#ffffff" stroke-width="2"/>
+          <path d="M8 14l4 4 8-8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">CareerPulse</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="explore">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Explore Exams</span>
+      </a>
+      <a href="#" class="nav-item" data-page="preparation">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+        </svg>
+        <span>Preparation</span>
+      </a>
+      <a href="#" class="nav-item" data-page="profile">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profile</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="chatbot-toggle-btn" id="chatbotToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+        </svg>
+        <span>AI Assistant</span>
+        <span class="badge-online"></span>
+      </button>
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <span class="user-name">Arjun Sharma</span>
+          <span class="user-plan">Free Plan</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="topbar-nav-links" id="topbarNav">
+          <a href="#" class="active" data-page="home" onclick="navigateTo('home');updateTopbarNav(this);return false;">Home</a>
+          <a href="#" data-page="explore" onclick="navigateTo('explore');updateTopbarNav(this);return false;">Explore</a>
+          <a href="#" data-page="preparation" onclick="navigateTo('preparation');updateTopbarNav(this);return false;">Preparation</a>
+          <a href="#" data-page="profile" onclick="navigateTo('profile');updateTopbarNav(this);return false;">Profile</a>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" placeholder="Search exams, topics..." />
+        </div>
+        <button class="notif-btn" id="notifBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
+            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="topbar-avatar" title="Arjun Sharma">A</div>
+      </div>
+    </header>
+
+    <!-- PAGE: HOME / DASHBOARD -->
+    <section class="page active" id="page-home">
+      <div class="welcome-banner">
+        <div>
+          <h1 class="welcome-title">Good morning, Arjun! 👋</h1>
+          <p class="welcome-sub">You have 3 exams coming up. Keep up the momentum!</p>
+        </div>
+        <div class="streak-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="22" height="22">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          <div>
+            <span class="streak-num">12</span>
+            <span class="streak-label">Day Streak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+          <div>
+            <div class="stat-value">68%</div>
+            <div class="stat-label">Overall Progress</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div>
+            <div class="stat-value">142h</div>
+            <div class="stat-label">Study Hours</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <div>
+            <div class="stat-value">48</div>
+            <div class="stat-label">Tests Taken</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div>
+            <div class="stat-value">82%</div>
+            <div class="stat-label">Avg Score</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN GRID -->
+      <div class="dashboard-grid">
+
+        <!-- STUDY PROGRESS -->
+        <div class="card progress-card">
+          <div class="card-header">
+            <h3>Study Progress</h3>
+            <select class="select-mini">
+              <option>This Week</option>
+              <option>This Month</option>
+            </select>
+          </div>
+          <div class="progress-items">
+            <div class="progress-item">
+              <div class="prog-label"><span>Quantitative Aptitude</span><span>78%</span></div>
+              <div class="prog-bar"><div class="prog-fill blue" style="width:78%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="prog-label"><span>English Language</span><span>62%</span></div>
+              <div class="prog-bar"><div class="prog-fill green" style="width:62%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="prog-label"><span>General Awareness</span><span>55%</span></div>
+              <div class="prog-bar"><div class="prog-fill purple" style="width:55%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="prog-label"><span>Reasoning</span><span>84%</span></div>
+              <div class="prog-bar"><div class="prog-fill orange" style="width:84%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="prog-label"><span>Computer Knowledge</span><span>40%</span></div>
+              <div class="prog-bar"><div class="prog-fill red" style="width:40%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="card notif-card">
+          <div class="card-header">
+            <h3>Notifications</h3>
+            <span class="badge-count">4</span>
+          </div>
+          <div class="notif-list">
+            <div class="notif-item unread">
+              <div class="notif-dot-item blue"></div>
+              <div>
+                <p class="notif-text">SBI Clerk 2024 form released! Last date: Dec 20</p>
+                <span class="notif-time">2 hours ago</span>
+              </div>
+            </div>
+            <div class="notif-item unread">
+              <div class="notif-dot-item green"></div>
+              <div>
+                <p class="notif-text">Your mock test result is ready — Score: 76/100</p>
+                <span class="notif-time">5 hours ago</span>
+              </div>
+            </div>
+            <div class="notif-item unread">
+              <div class="notif-dot-item orange"></div>
+              <div>
+                <p class="notif-text">New study material added for RRB NTPC 2024</p>
+                <span class="notif-time">1 day ago</span>
+              </div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot-item purple"></div>
+              <div>
+                <p class="notif-text">SSC CGL Tier 1 admit card available</p>
+                <span class="notif-time">2 days ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXAM CATEGORIES -->
+        <div class="card categories-card">
+          <div class="card-header">
+            <h3>Exam Categories</h3>
+            <a href="#" class="see-all">See all</a>
+          </div>
+          <div class="categories-grid">
+            <div class="category-chip blue" onclick="navigateTo('explore')">
+              <div class="cat-icon">🏛️</div>
+              <span>SSC</span>
+              <small>12 Exams</small>
+            </div>
+            <div class="category-chip green" onclick="navigateTo('explore')">
+              <div class="cat-icon">🏦</div>
+              <span>Banking</span>
+              <small>8 Exams</small>
+            </div>
+            <div class="category-chip orange" onclick="navigateTo('explore')">
+              <div class="cat-icon">🚂</div>
+              <span>Railway</span>
+              <small>6 Exams</small>
+            </div>
+            <div class="category-chip purple" onclick="navigateTo('explore')">
+              <div class="cat-icon">🛡️</div>
+              <span>Defence</span>
+              <small>5 Exams</small>
+            </div>
+            <div class="category-chip red" onclick="navigateTo('explore')">
+              <div class="cat-icon">👮</div>
+              <span>Police</span>
+              <small>9 Exams</small>
+            </div>
+            <div class="category-chip teal" onclick="navigateTo('explore')">
+              <div class="cat-icon">🏛️</div>
+              <span>UPSC</span>
+              <small>4 Exams</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAVED EXAMS -->
+        <div class="card saved-card">
+          <div class="card-header">
+            <h3>Saved Exams</h3>
+            <a href="#" class="see-all">Manage</a>
+          </div>
+          <div class="saved-list">
+            <div class="saved-item">
+              <div class="saved-badge ssc">SSC</div>
+              <div class="saved-info">
+                <span class="saved-name">SSC CGL 2024</span>
+                <span class="saved-date">Exam: Mar 15, 2025</span>
+              </div>
+              <div class="saved-status upcoming">Upcoming</div>
+            </div>
+            <div class="saved-item">
+              <div class="saved-badge bank">BANK</div>
+              <div class="saved-info">
+                <span class="saved-name">SBI Clerk 2024</span>
+                <span class="saved-date">Apply by: Dec 20</span>
+              </div>
+              <div class="saved-status open">Apply Now</div>
+            </div>
+            <div class="saved-item">
+              <div class="saved-badge rrb">RRB</div>
+              <div class="saved-info">
+                <span class="saved-name">RRB NTPC 2024</span>
+                <span class="saved-date">Exam: Feb 2025</span>
+              </div>
+              <div class="saved-status prep">Preparing</div>
+            </div>
+            <div class="saved-item">
+              <div class="saved-badge ibps">IBPS</div>
+              <div class="saved-info">
+                <span class="saved-name">IBPS PO 2024</span>
+                <span class="saved-date">Result: Pending</span>
+              </div>
+              <div class="saved-status result">Result</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE: EXPLORE -->
+    <section class="page" id="page-explore">
+      <div class="page-inner">
+        <h2 class="page-heading">Explore Exams</h2>
+        <div class="filter-row">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">SSC</button>
+          <button class="filter-btn">Banking</button>
+          <button class="filter-btn">Railway</button>
+          <button class="filter-btn">Defence</button>
+          <button class="filter-btn">UPSC</button>
+        </div>
+        <div class="exam-cards-grid">
+          <!-- Exam cards -->
+          <div class="exam-card">
+            <div class="exam-card-top blue-grad">
+              <span class="exam-tag">SSC</span>
+              <h4>SSC CGL 2024</h4>
+              <p>Combined Graduate Level</p>
+            </div>
+            <div class="exam-card-body">
+              <div class="exam-meta"><span>Vacancies: 17,727</span><span>Level: Graduate</span></div>
+              <div class="exam-meta"><span>📅 Exam: Mar 2025</span><span>📝 Apply: Open</span></div>
+              <div class="exam-card-actions">
+                <button class="btn-primary-sm">View Details</button>
+                <button class="btn-outline-sm">📌 Save</button>
+              </div>
+            </div>
+          </div>
+          <div class="exam-card">
+            <div class="exam-card-top green-grad">
+              <span class="exam-tag">Banking</span>
+              <h4>SBI Clerk 2024</h4>
+              <p>Junior Associates</p>
+            </div>
+            <div class="exam-card-body">
+              <div class="exam-meta"><span>Vacancies: 8,773</span><span>Level: Graduate</span></div>
+              <div class="exam-meta"><span>📅 Exam: Jan 2025</span><span>📝 Apply: Dec 20</span></div>
+              <div class="exam-card-actions">
+                <button class="btn-primary-sm">View Details</button>
+                <button class="btn-outline-sm">📌 Save</button>
+              </div>
+            </div>
+          </div>
+          <div class="exam-card">
+            <div class="exam-card-top orange-grad">
+              <span class="exam-tag">Railway</span>
+              <h4>RRB NTPC 2024</h4>
+              <p>Non-Technical Popular Categories</p>
+            </div>
+            <div class="exam-card-body">
+              <div class="exam-meta"><span>Vacancies: 11,558</span><span>Level: 12th Pass</span></div>
+              <div class="exam-meta"><span>📅 Exam: Feb 2025</span><span>📝 Apply: Closed</span></div>
+              <div class="exam-card-actions">
+                <button class="btn-primary-sm">View Details</button>
+                <button class="btn-outline-sm">📌 Save</button>
+              </div>
+            </div>
+          </div>
+          <div class="exam-card">
+            <div class="exam-card-top purple-grad">
+              <span class="exam-tag">Banking</span>
+              <h4>IBPS PO 2024</h4>
+              <p>Probationary Officer</p>
+            </div>
+            <div class="exam-card-body">
+              <div class="exam-meta"><span>Vacancies: 4,455</span><span>Level: Graduate</span></div>
+              <div class="exam-meta"><span>📅 Exam: Oct 2024</span><span>📝 Result: Pending</span></div>
+              <div class="exam-card-actions">
+                <button class="btn-primary-sm">View Details</button>
+                <button class="btn-outline-sm">📌 Save</button>
+              </div>
+            </div>
+          </div>
+          <div class="exam-card">
+            <div class="exam-card-top red-grad">
+              <span class="exam-tag">SSC</span>
+              <h4>SSC CHSL 2024</h4>
+              <p>Combined Higher Secondary Level</p>
+            </div>
+            <div class="exam-card-body">
+              <div class="exam-meta"><span>Vacancies: 3,712</span><span>Level: 12th Pass</span></div>
+              <div class="exam-meta"><span>📅 Exam: Apr 2025</span><span>📝 Apply: Jan 2025</span></div>
+              <div class="exam-card-actions">
+                <button class="btn-primary-sm">View Details</button>
+                <button class="btn-outline-sm">📌 Save</button>
+              </div>
+            </div>
+          </div>
+          <div class="exam-card">
+            <div class="exam-card-top teal-grad">
+              <span class="exam-tag">UPSC</span>
+              <h4>UPSC CSE 2025</h4>
+              <p>Civil Services Examination</p>
+            </div>
+            <div class="exam-card-body">
+              <div class="exam-meta"><span>Vacancies: 1,056</span><span>Level: Graduate</span></div>
+              <div class="exam-meta"><span>📅 Prelims: May 2025</span><span>📝 Apply: Feb 2025</span></div>
+              <div class="exam-card-actions">
+                <button class="btn-primary-sm">View Details</button>
+                <button class="btn-outline-sm">📌 Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: PREPARATION -->
+    <section class="page" id="page-preparation">
+      <div class="page-inner">
+        <h2 class="page-heading">Preparation Hub</h2>
+        <div class="prep-grid">
+          <div class="prep-main">
+            <div class="card">
+              <div class="card-header"><h3>Study Plan — SSC CGL 2024</h3><span class="badge-green">Active</span></div>
+              <div class="study-plan">
+                <div class="plan-week">
+                  <div class="week-label">Week 1 — Quantitative Aptitude</div>
+                  <div class="plan-days">
+                    <div class="plan-day done">Mon<br><small>Number System</small></div>
+                    <div class="plan-day done">Tue<br><small>Simplification</small></div>
+                    <div class="plan-day done">Wed<br><small>Percentages</small></div>
+                    <div class="plan-day today">Thu<br><small>Profit & Loss</small></div>
+                    <div class="plan-day">Fri<br><small>Ratio</small></div>
+                    <div class="plan-day">Sat<br><small>Mock Test</small></div>
+                    <div class="plan-day rest">Sun<br><small>Rest</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mt-16">
+              <div class="card-header"><h3>Mock Tests</h3></div>
+              <div class="mock-list">
+                <div class="mock-item">
+                  <div><span class="mock-name">SSC CGL Full Mock #12</span><br><small>100 Questions • 60 Min</small></div>
+                  <div class="mock-score green-text">82/100</div>
+                  <button class="btn-outline-sm">Review</button>
+                </div>
+                <div class="mock-item">
+                  <div><span class="mock-name">Quant Practice Test #8</span><br><small>50 Questions • 30 Min</small></div>
+                  <div class="mock-score orange-text">41/50</div>
+                  <button class="btn-outline-sm">Review</button>
+                </div>
+                <div class="mock-item">
+                  <div><span class="mock-name">SSC CGL Full Mock #13</span><br><small>100 Questions • 60 Min</small></div>
+                  <div class="mock-score blue-text">--</div>
+                  <button class="btn-primary-sm">Start</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-sidebar">
+            <div class="card">
+              <div class="card-header"><h3>Daily Goal</h3></div>
+              <div class="daily-goal">
+                <div class="goal-ring">
+                  <svg viewBox="0 0 80 80" width="80" height="80">
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="#e5e7f0" stroke-width="8"/>
+                    <circle cx="40" cy="40" r="32" fill="none" stroke="#5558d9" stroke-width="8"
+                      stroke-dasharray="201" stroke-dashoffset="60" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                  </svg>
+                  <span class="goal-pct">70%</span>
+                </div>
+                <p class="goal-label">4.2 / 6 hours</p>
+              </div>
+            </div>
+            <div class="card mt-16">
+              <div class="card-header"><h3>Resources</h3></div>
+              <ul class="resource-list">
+                <li><a href="#">📄 SSC CGL Previous Papers</a></li>
+                <li><a href="#">📚 Quant Formula Sheet</a></li>
+                <li><a href="#">🎥 Video: Profit & Loss</a></li>
+                <li><a href="#">📊 Current Affairs — Dec 2024</a></li>
+                <li><a href="#">🧠 Reasoning Tricks PDF</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: PROFILE -->
+    <section class="page" id="page-profile">
+      <div class="page-inner">
+        <h2 class="page-heading">My Profile</h2>
+        <div class="profile-layout">
+          <div class="profile-card card">
+            <div class="profile-avatar-big">A</div>
+            <h3 class="profile-name">Arjun Sharma</h3>
+            <p class="profile-email">arjun.sharma@email.com</p>
+            <div class="profile-tags">
+              <span class="tag">SSC Aspirant</span>
+              <span class="tag">Banking</span>
+              <span class="tag">Railway</span>
+            </div>
+            <button class="btn-primary-sm mt-16">Edit Profile</button>
+          </div>
+          <div class="profile-details">
+            <div class="card">
+              <div class="card-header"><h3>Achievement Badges</h3></div>
+              <div class="badges-grid">
+                <div class="badge-item earned"><span>🔥</span><small>12-Day Streak</small></div>
+                <div class="badge-item earned"><span>⚡</span><small>Speed Solver</small></div>
+                <div class="badge-item earned"><span>📚</span><small>Study 100h</small></div>
+                <div class="badge-item"><span>🏆</span><small>Top Scorer</small></div>
+                <div class="badge-item"><span>🎯</span><small>Perfect Week</small></div>
+                <div class="badge-item"><span>🌟</span><small>Pro Member</small></div>
+              </div>
+            </div>
+            <div class="card mt-16">
+              <div class="card-header"><h3>Performance Overview</h3></div>
+              <div class="perf-stats">
+                <div class="perf-item"><span class="perf-val">48</span><span class="perf-key">Tests Taken</span></div>
+                <div class="perf-item"><span class="perf-val">82%</span><span class="perf-key">Avg Score</span></div>
+                <div class="perf-item"><span class="perf-val">142h</span><span class="perf-key">Study Time</span></div>
+                <div class="perf-item"><span class="perf-val">#284</span><span class="perf-key">Rank</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="page-inner">
+        <h2 class="page-heading">Settings</h2>
+        <div class="settings-layout">
+          <div class="card settings-card">
+            <h4 class="settings-section">Account</h4>
+            <div class="setting-row">
+              <div><span class="setting-label">Full Name</span><br><small>Arjun Sharma</small></div>
+              <button class="btn-outline-sm">Edit</button>
+            </div>
+            <div class="setting-row">
+              <div><span class="setting-label">Email</span><br><small>arjun.sharma@email.com</small></div>
+              <button class="btn-outline-sm">Edit</button>
+            </div>
+            <div class="setting-row">
+              <div><span class="setting-label">Password</span><br><small>••••••••</small></div>
+              <button class="btn-outline-sm">Change</button>
+            </div>
+            <h4 class="settings-section mt-20">Notifications</h4>
+            <div class="setting-row">
+              <div><span class="setting-label">Exam Alerts</span><br><small>Get notified about new exams</small></div>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><span class="setting-label">Daily Reminders</span><br><small>Study reminder at 8 AM</small></div>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div><span class="setting-label">Result Updates</span><br><small>Mock test result notifications</small></div>
+              <label class="toggle-switch"><input type="checkbox" /><span class="toggle-slider"></span></label>
+            </div>
+            <h4 class="settings-section mt-20">Appearance</h4>
+            <div class="setting-row">
+              <div><span class="setting-label">Dark Mode</span><br><small>Currently enabled</small></div>
+              <label class="toggle-switch"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+            </div>
+            <h4 class="settings-section mt-20">Subscription</h4>
+            <div class="plan-box">
+              <div><span class="setting-label">Free Plan</span><br><small>5 Mock tests/month • Basic features</small></div>
+              <button class="btn-primary-sm">Upgrade to Pro</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CHATBOT PANEL -->
+  <div class="chatbot-panel" id="chatbotPanel">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <span class="chat-name">PulseBot</span>
+          <span class="chat-status">● Online</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button onclick="clearChat()" title="Clear chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+          </svg>
+        </button>
+        <button onclick="closeChat()" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-avatar bot-av">🤖</div>
+        <div class="msg-bubble">
+          <p>Hi! I'm PulseBot, your AI study assistant 🎯</p>
+          <p>I can help you with:</p>
+          <ul>
+            <li>Exam information & dates</li>
+            <li>Personalized study plans</li>
+            <li>Topic explanations</li>
+            <li>Motivation & tips</li>
+          </ul>
+          <p>Ask me anything!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">📅 SSC CGL exam dates</button>
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">📚 Study plan for Banking</button>
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">💡 Tips for Quant section</button>
+    </div>
+
+    <div class="chat-input-area">
+      <textarea id="chatInput" placeholder="Ask anything about exams..." rows="1" onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- OVERLAY for mobile -->
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <script>
+    function updateTopbarNav(el) {
+      document.querySelectorAll(".topbar-nav-links a").forEach(a => a.classList.remove("active"));
+      el.classList.add("active");
+    }
+    // Sync topbar nav when sidebar nav is clicked
+    document.addEventListener("DOMContentLoaded", function() {
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.addEventListener("click", function() {
+          var page = this.dataset.page;
+          var link = document.querySelector(".topbar-nav-links a[data-page='"+page+"']");
+          if (link) {
+            document.querySelectorAll(".topbar-nav-links a").forEach(a => a.classList.remove("active"));
+            link.classList.add("active");
+          }
+        });
+      });
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
